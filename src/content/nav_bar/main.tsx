@@ -7,7 +7,9 @@ const NavBar: React.FC = () => {
 
   return (
     <div className="nav-bar">
-        this is nav
+      <div className="nav-bar-box">
+        Navbar
+      </div>
     </div>
   );
 };
