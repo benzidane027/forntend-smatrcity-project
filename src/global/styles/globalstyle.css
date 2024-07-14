@@ -3,9 +3,10 @@
     width: 15%;
     height: 100%;
     color: white;
-    padding-top:50px;
+    padding-top:25px;
     padding-bottom:10px;
     padding-left: 20px;
+    padding-right: 5px;
 }
 .Menubox{
     margin-top: 50px;
@@ -13,15 +14,27 @@
 .space{
     width:10px;
 }
-.Menubox div{
+.btn-box{
     font-weight: bold ;
     padding: 10px;
     display: flex;
+    cursor: pointer;
 }
+.btn-box-clicked{
+    font-weight: bold ;
+    padding: 10px;
+    display: flex;
+    cursor: pointer;
+    border: 2px solid white;
+}
+.btn-box:hover {
+    background-color: #252551;
+  }
 .footer {
     position: absolute;
     bottom: 0;
-    margin-bottom: 15px;
+    margin-bottom: 25px;
+    margin-left: 5px;
 }
 .logo{
     font-size: 30px;
@@ -32,12 +45,17 @@
 .btn{
     background-color: white;
     color: black;
-    padding: 5px;
+    padding: 10px;
     margin-bottom: 15px;
     border-radius: 5px;
     display: flex;
     justify-content: center;
+    cursor: pointer;
 }
+.btn:hover {
+    background-color: #252551;
+    color: white;
+  }
 .copyright{
     display: flex;
 }
@@ -52,7 +70,20 @@
 }
 .nav-bar{
     height: 10%;
-    background-color: rgb(137, 247, 228);
+    padding-top: 15px;
+    padding-left: 5px;
+    padding-right: 10px;
+}
+.nav-bar-box{
+    background-image: linear-gradient(to right,#df9401, #272522);
+    display: flex;
+    align-items: center;
+    padding-left: 30px;
+    height: 100%;
+    border-radius: 20px;
+    color: white;
+    font-weight: bold;
+    font-size: 20px;
 }
 .main-pages{
     height: 90%;
