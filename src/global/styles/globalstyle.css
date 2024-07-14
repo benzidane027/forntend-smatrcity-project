@@ -44,4 +44,17 @@
 .homecontent{
     height: 100vh;
     width: 100%;
+    display: flex;
+}
+.right-content{
+    width: 85%;
+   
+}
+.nav-bar{
+    height: 10%;
+    background-color: rgb(137, 247, 228);
+}
+.main-pages{
+    height: 90%;
+    background-color: rgb(216, 216, 216);
 }

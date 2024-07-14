@@ -1,15 +1,22 @@
 import { useState } from "react";
-//import '../global/styles/globalstyle.css'
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+//router.navigate(targetPath, options);
 
+
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <div>Hello world!</div>,
+  },
+  {
+    path: "/1",
+    element: <div>Hello 1!</div>,
+  },
+]);
 
 const Content: React.FC = () => {
 
-
-  return (
-    <div className="">
-    
-    </div>
-  );
+  return <div className="main-pages"><RouterProvider router={router} /></div>;
 };
 
-export default Content;
+export  {Content,router}
