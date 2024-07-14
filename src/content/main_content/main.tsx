@@ -6,11 +6,27 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <div>Hello world!</div>,
+    element: <div>vide</div>,
   },
   {
-    path: "/1",
-    element: <div>Hello 1!</div>,
+    path: "/dashboard",
+    element: <div>dashboard</div>,
+  },
+  {
+    path: "/admin",
+    element: <div>admin</div>,
+  },
+  {
+    path: "/solutions",
+    element: <div>solutions</div>,
+  },
+  {
+    path: "/resource",
+    element: <div>resource</div>,
+  },
+  {
+    path: "/location",
+    element: <div>location</div>,
   },
 ]);
 
