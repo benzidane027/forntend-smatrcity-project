@@ -5,16 +5,26 @@ import {router} from "../main_content/main"
 const LeftBar: React.FC = () => {
     const apiUrl = import.meta.env.VITE_API_HOST;
     const[listmenu,setListmenu]=useState([false,false,false,false,false])
-    const clickAction=(nav_to: string)=>router.navigate(nav_to)
+    const clickAction=(nav_to: string,_x:number)=>{
+     
+            const list=[false,false,false,false,false]
+            for (let i=0;i<list.length;i++){
+                if (i==_x){
+                    list[i]=true
+                }
+            }
+            setListmenu(list) 
+        
+        router.navigate(nav_to)}
     return (
         <div className="LeftBar">
                 <h1>Wilaya de Mostaganem</h1>
                 <div className="Menubox">
-                    <div className={listmenu[0]==false?"btn-box":"btn-box-clicked"} onClick = {()=>clickAction("/dashboard")}><FaTable/><div className="space"></div><p>Tableau de bord</p></div>
-                    <div className={listmenu[1]==false?"btn-box":"btn-box-clicked"} onClick = {()=>clickAction("/admin")}><FaUser/><div className="space"></div><p>Administrateur</p></div>
-                    <div className={listmenu[2]==false?"btn-box":"btn-box-clicked"} onClick = {()=>clickAction("/solutions")}><FaLightbulb/><div className="space"></div><p>Solutions</p></div>
-                    <div className={listmenu[3]==false?"btn-box":"btn-box-clicked"} onClick = {()=>clickAction("/resource")}><FaObjectGroup/><div className="space"></div><p>Resources</p></div>
-                    <div className={listmenu[4]==false?"btn-box":"btn-box-clicked"} onClick = {()=>clickAction("/location")}><FaLocationArrow/><div className="space"></div><p>Localisation</p></div>
+                    <div className={listmenu[0]==false?"btn-box":"btn-box-clicked"} onClick = {()=>clickAction("/dashboard",0)}><FaTable/><div className="space"></div><p>Tableau de bord</p></div>
+                    <div className={listmenu[1]==false?"btn-box":"btn-box-clicked"} onClick = {()=>clickAction("/admin",1)}><FaUser/><div className="space"></div><p>Administrateur</p></div>
+                    <div className={listmenu[2]==false?"btn-box":"btn-box-clicked"} onClick = {()=>clickAction("/solutions",2)}><FaLightbulb/><div className="space"></div><p>Solutions</p></div>
+                    <div className={listmenu[3]==false?"btn-box":"btn-box-clicked"} onClick = {()=>clickAction("/resource",3)}><FaObjectGroup/><div className="space"></div><p>Resources</p></div>
+                    <div className={listmenu[4]==false?"btn-box":"btn-box-clicked"} onClick = {()=>clickAction("/location",4)}><FaLocationArrow/><div className="space"></div><p>Localisation</p></div>
                 </div>
                 <div className="footer">
                    <div className="btn"><FaDoorOpen/><div className="space"></div><p>Logout</p></div>

@@ -1,5 +1,10 @@
 import { useState } from "react";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import Dashboard from "./dashboard/main";
+import Admin from "./admin/main";
+import Solution from "./solutions/main";
+import Resource from "./resource/main";
+import Location from "./location/main"
 //router.navigate(targetPath, options);
 
 
@@ -10,23 +15,23 @@ const router = createBrowserRouter([
   },
   {
     path: "/dashboard",
-    element: <div>dashboard</div>,
+    element: <Dashboard/>,
   },
   {
     path: "/admin",
-    element: <div>admin</div>,
+    element: <Admin/>,
   },
   {
     path: "/solutions",
-    element: <div>solutions</div>,
+    element: <Solution/>,
   },
   {
     path: "/resource",
-    element: <div>resource</div>,
+    element: <Resource/>,
   },
   {
     path: "/location",
-    element: <div>location</div>,
+    element: <Location/>,
   },
 ]);
 
