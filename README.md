@@ -1,4 +1,4 @@
 # React + TypeScript + Vite
-
-npm install
-npm run dev
+## To run the app use following command:
+* npm install
+* npm run dev
