@@ -22,11 +22,6 @@ const LeftBar: React.FC = () => {
                     <div className={listmenu[2]==false?"btn-box":"btn-box-clicked"} onClick = {()=>clickAction(2)}><FaLightbulb/><div className="space"></div><p>Solutions</p></div>
                     <div className={listmenu[3]==false?"btn-box":"btn-box-clicked"} onClick = {()=>clickAction(3)}><FaObjectGroup/><div className="space"></div><p>Resources</p></div>
                     <div className={listmenu[4]==false?"btn-box":"btn-box-clicked"} onClick = {()=>clickAction(4)}><FaLocationArrow/><div className="space"></div><p>Localisation</p></div>
-                    <div><FaTable/><div className="space"></div><p>Tableau de bord</p></div>
-                    <div><FaUser/><div className="space"></div><p>Administrateur</p></div>
-                    <div><FaLightbulb/><div className="space"></div><p>Solutions</p></div>
-                    <div><FaObjectGroup/><div className="space"></div><p>Resources</p></div>
-                    <div><FaLocationArrow/><div className="space"></div><p>Localisation</p></div>
                 </div>
                 <div className="footer">
                    <div className="btn"><FaDoorOpen/><div className="space"></div><p>Logout</p></div>
