@@ -36,7 +36,8 @@ const router = createBrowserRouter([
 ]);
 
 const Content: React.FC = () => {
-
+  console.log('routerrrrrr');
+  
   return <div className="main-pages"><RouterProvider router={router} /></div>;
 };
 

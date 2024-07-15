@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import '../../global/styles/globalstyle.css'
 import { FaTable,FaUser,FaLightbulb,FaObjectGroup ,FaLocationArrow,FaCopyright ,FaStar,FaDoorOpen} from 'react-icons/fa';
 import {router} from "../main_content/main"
+import neocity from "../../assets/neocity.svg"
 const LeftBar: React.FC = () => {
     const apiUrl = import.meta.env.VITE_API_HOST;
     const[listmenu,setListmenu]=useState([false,false,false,false,false])
@@ -28,7 +29,7 @@ const LeftBar: React.FC = () => {
                 </div>
                 <div className="footer">
                    <div className="btn"><FaDoorOpen/><div className="space"></div><p>Logout</p></div>
-                   <div className="logo"><FaStar/><p>neocity</p></div>
+                   <div className="logo"><img src={neocity} alt="React Logo" /></div>
                    <div className="copyright"><FaCopyright/><p>2024 NEOCITY</p></div>
                 </div>
         </div> 
