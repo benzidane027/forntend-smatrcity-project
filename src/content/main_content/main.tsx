@@ -2,7 +2,7 @@ import { useState } from "react";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import Dashboard from "./dashboard/main";
 import Admin from "./admin/main";
-import Solution from "./solutions/main";
+import {Solution} from "./solutions/main";
 import Resource from "./resource/main";
 import Location from "./location/main"
 //router.navigate(targetPath, options);

@@ -1,12 +1,27 @@
 import { useState } from "react";
+import PageOne from "./pages/page_one";
+import PageTwo from "./pages/page_two";
 
-const Solution: React.FC = () => {
 
+const Solution: React.FC = (props) => {
   return (
     <>
-        Solution
+      <div id="solution_navigator_pageOne" style={{ display: "block" }}>
+        <PageOne />
+      </div>
+      <div id="solution_navigator_pageTwo" style={{ display: "none" }}>
+        <PageTwo />
+      </div>
     </>
   );
 };
+function solutionPagesNavigator(pageId: string) {
+  document
+    .querySelectorAll('[id^="solution_navigator_"]')
+    .forEach((e) => e.setAttribute("style", "display:none"));
+  document
+    .querySelector("#solution_navigator_" + pageId)
+    ?.setAttribute("style", "display:block");
+}
 
-export default Solution;
+export { Solution, solutionPagesNavigator };
