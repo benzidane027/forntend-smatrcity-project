@@ -1,11 +1,19 @@
 import { useState } from "react";
-import {solutionPagesNavigator} from "../main"
-const PageOne: React.FC = () => {
+import { solutionPagesNavigator } from "../main";
+import { Tabs,TabList,TabPanel,Tab } from "react-tabs";
+import 'react-tabs/style/react-tabs.css';
 
+const PageOne: React.FC = () => {
+  const [tabIndex, setTabIndex] = useState(0);
   return (
-    <>
-        page one <button onClick={()=>{solutionPagesNavigator("pageTwo")}}>hello</button>
-    </>
+    <Tabs selectedIndex={tabIndex} onSelect={(index) => setTabIndex(index)}>
+      <TabList>
+        <Tab>Title 1</Tab>
+        <Tab>Title 2</Tab>
+      </TabList>
+      <TabPanel>one</TabPanel>
+      <TabPanel>two</TabPanel>
+    </Tabs>
   );
 };
 
