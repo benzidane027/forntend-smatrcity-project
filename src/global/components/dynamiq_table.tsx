@@ -16,10 +16,7 @@ interface props {
   data: object[];
 }
 const DynamicTable: React.FC<props> = (props: props) => {
-  return <div style={props.globalStyle}>
-
-    
-  </div>;
+  return <div style={props.globalStyle}></div>;
 };
 
 export default DynamicTable;
