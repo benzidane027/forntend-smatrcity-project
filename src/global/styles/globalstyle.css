@@ -88,3 +88,62 @@
 .main-pages{
     height: 90%;
 }
+.Card_div{
+    margin: 20px;
+    padding: 20px;
+    width: 30%;
+    border: 2px solid transparent;
+    background-image: linear-gradient(to right, #257cff,transparent), url('../../assets/neo2.jpeg');
+    background-size: cover;
+    background-repeat: no-repeat, no-repeat;
+    /* background-image: linear-gradient(to right, rgba(109, 179, 242, .6), rgba(109, 179, 242, .6)), url('images/checked.png');
+    background-size: cover, contain;
+    background-position: center, right bottom;
+    background-repeat: no-repeat, no-repeat; */
+    border-radius: 20px;
+    height: 200px;
+    color: white;
+    position: relative;
+}
+  /* .Card_div::before{
+    
+    border-radius: 20px;
+    background-color: rgba(0, 0, 0, 0.37);
+    content: '';
+    display: block;
+    height: 200px;
+    position: absolute;
+    width: 100%;
+  } */
+.parameters{
+    display: flex;
+    margin-top: 20px;
+    margin-left: 10px;
+}
+.level_box{
+    background-color: yellow;
+    display:flex;
+    justify-content: center;
+    color: black;
+}
+.parameter p{
+    font-size: 10px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 5px;
+
+}
+.parameter h4{
+    text-align: center;
+    margin-bottom: 5px;
+
+}
+.parameter{
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+    margin-bottom: 5px;
+}
+.cards_block{
+    display: flex;
+}
