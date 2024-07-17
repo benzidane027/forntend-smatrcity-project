@@ -1,6 +1,24 @@
 import { useState } from "react";
 import { Tabs, TabList, TabPanel, Tab } from "react-tabs";
 import "react-tabs/style/react-tabs.css";
+import DynamicTable from "../../../../global/components/dynamiq_table";
+
+const FIELDS = [
+  { label: "ID",  isLink: false, style: {border: "none"} },
+  { label: "route", isLink: false, style: {border: "none"} },
+  { label: "nmbr entrés", isLink: false, style:{border: "none"} },
+  { label: "nmbr sortie", isLink: false, style: {border: "none"}},
+  { label: "détails", isLink: false, style: {border: "none"} },
+];
+
+const DATA = [
+  [{ label: "one",},{ label: "two",  },{ label: "three",  },{ label: "four",  },{ label: "five",  }],
+  [{ label: "one",},{ label: "two",  },{ label: "three",  },{ label: "four",  },{ label: "five",  }],
+  [{ label: "one",},{ label: "two",  },{ label: "three",  },{ label: "four",  },{ label: "five",  }],
+  [{ label: "one",},{ label: "two",  },{ label: "three",  },{ label: "four",  },{ label: "five",  }],
+  [{ label: "one",},{ label: "two",  },{ label: "three",  },{ label: "four",  },{ label: "five",  }],
+  
+];
 
 const PageTwo: React.FC = () => {
   const [tabIndex, setTabIndex] = useState(0);
@@ -10,9 +28,11 @@ const PageTwo: React.FC = () => {
         <Tab>Statistiques</Tab>
         <Tab>Map</Tab>
       </TabList>
-      <TabPanel>one</TabPanel>
+      <TabPanel>
+        <DynamicTable fields={FIELDS} data={DATA} headerStyle={{border: "none"}} />
+      </TabPanel>
       <TabPanel>two</TabPanel>
     </Tabs>
   );
 };
-export default PageTwo
+export default PageTwo;
