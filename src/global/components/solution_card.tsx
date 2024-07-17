@@ -19,3 +19,4 @@ const CardSolution: React.FC = (props) => {
 };
 
 export default CardSolution;
+
