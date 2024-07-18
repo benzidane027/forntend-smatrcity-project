@@ -14,20 +14,20 @@
 .space{
     width:10px;
 }
-.btn-box{
+.btn-box-perso-fodil{
     font-weight: bold ;
     padding: 10px;
     display: flex;
     cursor: pointer;
 }
-.btn-box-clicked{
+.btn-box-clicked-fodil{
     font-weight: bold ;
     padding: 10px;
     display: flex;
     cursor: pointer;
     border: 2px solid white;
 }
-.btn-box:hover {
+.btn-box-perso-fodil:hover {
     background-color: #252551;
   }
 .footer {
@@ -42,7 +42,7 @@
     font-weight: bold;
     margin-bottom: 15px;
 }
-.btn{
+.btn-perso-fodil{
     background-color: white;
     color: black;
     padding: 10px;
@@ -52,7 +52,7 @@
     justify-content: center;
     cursor: pointer;
 }
-.btn:hover {
+.btn-perso-fodil:hover {
     background-color: #252551;
     color: white;
   }
@@ -75,7 +75,7 @@
     padding-right: 10px;
 }
 .nav-bar-box{
-    background-image: linear-gradient(to right,#df9401, #272522);
+    /* background-image: linear-gradient(to right,#df9401, #272522); */
     display: flex;
     align-items: center;
     padding-left: 30px;
@@ -83,17 +83,19 @@
     border-radius: 20px;
     color: white;
     font-weight: bold;
-    font-size: 20px;
+    font-size: 30px;
 }
 .main-pages{
     height: 90%;
+    max-height: 90%;
+    overflow:auto;
 }
 .Card_div{
     margin: 20px;
     padding: 20px;
     width: 30%;
     border: 2px solid transparent;
-    background-image: linear-gradient(to right, #257cff,transparent), url('../../assets/neo2.jpeg');
+    /* background-image: linear-gradient(to right, #257cff,transparent), url('../../assets/neo2.jpeg'); */
     background-size: cover;
     background-repeat: no-repeat, no-repeat;
     /* background-image: linear-gradient(to right, rgba(109, 179, 242, .6), rgba(109, 179, 242, .6)), url('images/checked.png');
@@ -104,6 +106,7 @@
     height: 200px;
     color: white;
     position: relative;
+    flex-basis: 33.33333;
 }
   /* .Card_div::before{
     
@@ -125,6 +128,8 @@
     display:flex;
     justify-content: center;
     color: black;
+    border:1px,solid,transparent;
+    border-radius: 5px;
 }
 .parameter p{
     font-size: 10px;
@@ -146,4 +151,5 @@
 }
 .cards_block{
     display: flex;
+    flex-wrap: wrap; 
 }

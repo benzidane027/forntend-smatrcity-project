@@ -21,14 +21,14 @@ const LeftBar: React.FC = () => {
         <div className="LeftBar">
                 <h1>Wilaya de Mostaganem</h1>
                 <div className="Menubox">
-                    <div className={listmenu[0]==false?"btn-box":"btn-box-clicked"} onClick = {()=>clickAction("/dashboard",0)}><FaTable/><div className="space"></div><p>Tableau de bord</p></div>
-                    <div className={listmenu[1]==false?"btn-box":"btn-box-clicked"} onClick = {()=>clickAction("/admin",1)}><FaUser/><div className="space"></div><p>Administrateur</p></div>
-                    <div className={listmenu[2]==false?"btn-box":"btn-box-clicked"} onClick = {()=>clickAction("/solutions",2)}><FaLightbulb/><div className="space"></div><p>Solutions</p></div>
-                    <div className={listmenu[3]==false?"btn-box":"btn-box-clicked"} onClick = {()=>clickAction("/resource",3)}><FaObjectGroup/><div className="space"></div><p>Resources</p></div>
-                    <div className={listmenu[4]==false?"btn-box":"btn-box-clicked"} onClick = {()=>clickAction("/location",4)}><FaLocationArrow/><div className="space"></div><p>Localisation</p></div>
+                    <div className={listmenu[0]==false?"btn-box-perso-fodil":"btn-box-clicked-fodil"} onClick = {()=>clickAction("/dashboard",0)}><FaTable/><div className="space"></div><p>Tableau de bord</p></div>
+                    <div className={listmenu[1]==false?"btn-box-perso-fodil":"btn-box-clicked-fodil"} onClick = {()=>clickAction("/admin",1)}><FaUser/><div className="space"></div><p>Administrateur</p></div>
+                    <div className={listmenu[2]==false?"btn-box-perso-fodil":"btn-box-clicked-fodil"} onClick = {()=>clickAction("/solutions",2)}><FaLightbulb/><div className="space"></div><p>Solutions</p></div>
+                    <div className={listmenu[3]==false?"btn-box-perso-fodil":"btn-box-clicked-fodil"} onClick = {()=>clickAction("/resource",3)}><FaObjectGroup/><div className="space"></div><p>Resources</p></div>
+                    <div className={listmenu[4]==false?"btn-box-perso-fodil":"btn-box-clicked-fodil"} onClick = {()=>clickAction("/location",4)}><FaLocationArrow/><div className="space"></div><p>Localisation</p></div>
                 </div>
                 <div className="footer">
-                   <div className="btn"><FaDoorOpen/><div className="space"></div><p>Logout</p></div>
+                   <div className="btn-perso-fodil"><FaDoorOpen/><div className="space"></div><p>Logout</p></div>
                    <div className="logo"><img src={neocity} alt="React Logo" /></div>
                    <div className="copyright"><FaCopyright/><p>2024 NEOCITY</p></div>
                 </div>

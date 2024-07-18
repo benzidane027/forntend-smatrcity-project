@@ -21,7 +21,7 @@ interface props {
   fields: FieldLine[];
   data: DataLine[][];
 }
-const DynamicTable: React.FC<props> = (props: props) => {
+const DynamicTable: React.FC <props>= (props: props) => {
   return (
     <div style={props.containerStyle} className="p-3">
       <table

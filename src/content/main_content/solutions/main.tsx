@@ -6,10 +6,10 @@ import PageTwo from "./pages/page_two";
 const Solution: React.FC = (props) => {
   return (
     <div className="m-2">
-      <div id="solution_navigator_pageOne" style={{ display: "none" }}>
+      <div id="solution_navigator_pageOne" style={{ display: "block" }}>
         <PageOne />
       </div>
-      <div id="solution_navigator_pageTwo" style={{ display: "block" }}>
+      <div id="solution_navigator_pageTwo" style={{ display: "none" }}>
         <PageTwo />
       </div>
     </div>
