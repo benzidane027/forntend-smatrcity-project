@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { FaTable,FaUser,FaLightbulb,FaObjectGroup ,FaLocationArrow,FaCopyright ,FaStar,FaDoorOpen} from 'react-icons/fa';
 import {router} from "../main_content/main"
 import neocity from "../../assets/neocity.svg"
+import {range } from "../../utils/main"
 
 const LOCATION=[
     "/dashboard",
@@ -12,28 +13,13 @@ const LOCATION=[
 ]
 
 const LeftBar: React.FC = () => {
-    const apiUrl = import.meta.env.VITE_API_HOST;
     const[listmenu,setListmenu]=useState([false,false,false,false,false])
     const clickAction=(nav_to: string,_x:number)=>{
-            const list=[false,false,false,false,false]
-            for (let i=0;i<list.length;i++){
-                if (i==_x){
-                    list[i]=true
-                }
-            }
-            setListmenu(list) 
-        
-        router.navigate(nav_to)}
+            setListmenu(range(0,5).map(value=>_x==value)) 
+            router.navigate(nav_to)}
     useEffect(()=>{
-        const list=[false,false,false,false,false]
         let location:string= router.state.location.pathname
-
-        for (let i=0;i<list.length;i++){
-            if (i==LOCATION.indexOf(location)){
-                list[i]=true
-            }
-        }
-        setListmenu(list) 
+        setListmenu(range(0,5).map(value=>LOCATION.indexOf(location)==value)) 
     },[])
     return (
         <div className="LeftBar">
