@@ -13,7 +13,7 @@ const LOCATION=[
 ]
 
 const LeftBar: React.FC = () => {
-    const[listmenu,setListmenu]=useState([false,false,false,false,false])
+    const[listmenu,setListmenu]=useState(range(0,5).map(v=>true))
     const clickAction=(nav_to: string,_x:number)=>{
             setListmenu(range(0,5).map(value=>_x==value)) 
             router.navigate(nav_to)}
