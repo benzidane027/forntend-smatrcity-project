@@ -2,11 +2,19 @@ import { useEffect, useState } from "react";
 import { FaTable,FaUser,FaLightbulb,FaObjectGroup ,FaLocationArrow,FaCopyright ,FaStar,FaDoorOpen} from 'react-icons/fa';
 import {router} from "../main_content/main"
 import neocity from "../../assets/neocity.svg"
+
+const LOCATION=[
+    "/dashboard",
+    "/admin",
+    "/solutions",
+    "/resource",
+    "/location",
+]
+
 const LeftBar: React.FC = () => {
     const apiUrl = import.meta.env.VITE_API_HOST;
     const[listmenu,setListmenu]=useState([false,false,false,false,false])
     const clickAction=(nav_to: string,_x:number)=>{
-     
             const list=[false,false,false,false,false]
             for (let i=0;i<list.length;i++){
                 if (i==_x){
@@ -16,6 +24,17 @@ const LeftBar: React.FC = () => {
             setListmenu(list) 
         
         router.navigate(nav_to)}
+    useEffect(()=>{
+        const list=[false,false,false,false,false]
+        let location:string= router.state.location.pathname
+
+        for (let i=0;i<list.length;i++){
+            if (i==LOCATION.indexOf(location)){
+                list[i]=true
+            }
+        }
+        setListmenu(list) 
+    },[])
     return (
         <div className="LeftBar">
                 <h2>Wilaya de Mostaganem</h2>
