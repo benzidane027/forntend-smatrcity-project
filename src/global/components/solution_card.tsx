@@ -1,16 +1,36 @@
 import { useState } from "react";
-const CardSolution: React.FC = (props) => {
-
+import img from "../../assets/neo2.jpeg"
+interface props {
+  title?: string;
+  numeriser?:boolean,
+  intelligent?:boolean,
+  connecte?:boolean,
+  color?:string
+}
+const CardSolution: React.FC <props>= (props: props) => {
+  const default_color=props.color?.length?'linear-gradient(to right,'+props.color+', transparent), url('+img+')':"linear-gradient(to right, #257cff,transparent), url("+img+")"
   return (
     <>
-        <div className="Card_div">
-            <h2>Gestion de la publicité</h2>
+        <div className="Card_div" style={{backgroundImage:default_color}}>
+            <h2>{props.title}</h2>
             <div className="parameters">
-                <div className="parameter">
-                    <p>Gestion de la publicité</p>
-                    <h4>numériser</h4>
+                {props.numeriser?<div className="parameter">
+                    <p>{props.title}</p>
+                    <h5>numériser</h5>
                     <div className='level_box'>niveau 1</div>
-                </div>
+                </div>:''}
+                {props.intelligent?<div className="space"></div>:''}
+                {props.intelligent?<div className="parameter">
+                    <p>{props.title}</p>
+                    <h5>intelligent</h5>
+                    <div className='level_box'>niveau 2</div>
+                </div>:''}
+                {props.connecte?<div className="space"></div>:''}
+                {props.connecte?<div className="parameter">
+                    <p>{props.title}</p>
+                    <h5>connecté</h5>
+                    <div className='level_box'>niveau 3</div>
+                </div>:''}
             </div>
         </div>
         
