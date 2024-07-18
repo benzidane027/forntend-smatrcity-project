@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import '../../global/styles/globalstyle.css'
 import { FaTable,FaUser,FaLightbulb,FaObjectGroup ,FaLocationArrow,FaCopyright ,FaStar,FaDoorOpen} from 'react-icons/fa';
 import {router} from "../main_content/main"
 import neocity from "../../assets/neocity.svg"

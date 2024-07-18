@@ -1,7 +1,4 @@
 import { useState } from "react";
-
-//import '../global/styles/globalstyle.css'
-
 const NavBar: React.FC = () => {
 
 
