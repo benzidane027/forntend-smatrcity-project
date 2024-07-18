@@ -12,7 +12,7 @@ const CardSolution: React.FC <props>= (props: props) => {
   return (
     <>
         <div className="Card_div" style={{backgroundImage:default_color}}>
-            <h2>{props.title}</h2>
+            <div className="card-title"><h1>{props.title}</h1></div>
             <div className="parameters">
                 {props.numeriser?<div className="parameter">
                     <p>{props.title}</p>
