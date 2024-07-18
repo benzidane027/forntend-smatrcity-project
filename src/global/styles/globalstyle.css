@@ -153,3 +153,6 @@
     display: flex;
     flex-wrap: wrap; 
 }
+.card-title{
+    height: 50%;
+}

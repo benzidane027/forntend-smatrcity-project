@@ -21,6 +21,10 @@ const Solutions = [
   {title:'Surveillance Environnementale',numerise:false,intelligent:true,connecte:false,categorie:2},
   {title:'Gestion des espaces verts',numerise:false,intelligent:true,connecte:true,categorie:2},
   {title:'Gestion des avaloirs',numerise:true,intelligent:true,connecte:false,categorie:2},
+  {title:'Flux de trafic',numerise:false,intelligent:true,connecte:false,categorie:3},
+  {title:'Feu de circulation',numerise:true,intelligent:true,connecte:true,categorie:3},
+  {title:'Parking',numerise:true,intelligent:true,connecte:true,categorie:3},
+  {title:'Station de transport',numerise:true,intelligent:true,connecte:true,categorie:3},
 ];
 const PageOne: React.FC = () => {
   const [tabIndex, setTabIndex] = useState(0);
