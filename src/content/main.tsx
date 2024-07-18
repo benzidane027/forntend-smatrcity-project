@@ -1,6 +1,5 @@
 import { useState } from "react";
 import LeftBar from "./left_bar/main";
-import '../global/styles/globalstyle.css'
 import NavBar from "./nav_bar/main";
 import {Content} from "./main_content/main";
 
