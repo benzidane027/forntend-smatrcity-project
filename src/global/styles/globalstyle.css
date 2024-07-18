@@ -1,12 +1,20 @@
+* {
+    box-sizing: border-box ;
+    margin: 0;
+    padding: 0;
+    font-family: 'PT Sans', sans-serif;
+    max-height: auto;
+  }
+
 .LeftBar{
     background-image: linear-gradient(#257cff, #252551);
     width: 15%;
     height: 100%;
     color: white;
-    padding-top:25px;
-    padding-bottom:10px;
-    padding-left: 20px;
-    padding-right: 5px;
+    padding-top:25px  ;
+    padding-bottom:10px  ;
+    padding-left: 20px  ;
+    padding-right: 5px  ; 
 }
 .Menubox{
     margin-top: 50px;
@@ -14,20 +22,22 @@
 .space{
     width:10px;
 }
-.btn-box{
+.my-btn-box{
     font-weight: bold ;
-    padding: 10px;
+    padding: 10px  ;
     display: flex;
+    align-items: center;
     cursor: pointer;
+    flex-direction: row;
 }
-.btn-box-clicked{
+.my-btn-box-clicked{
     font-weight: bold ;
-    padding: 10px;
+    padding: 10px  ;
     display: flex;
     cursor: pointer;
     border: 2px solid white;
 }
-.btn-box:hover {
+.my-btn-box:hover {
     background-color: #252551;
   }
 .footer {
@@ -42,17 +52,18 @@
     font-weight: bold;
     margin-bottom: 15px;
 }
-.btn{
+.my-btn{
     background-color: white;
     color: black;
-    padding: 10px;
+    padding: 10px ;
     margin-bottom: 15px;
     border-radius: 5px;
     display: flex;
-    justify-content: center;
+    justify-content:space-around;
+    align-items: center;
     cursor: pointer;
 }
-.btn:hover {
+.my-btn:hover {
     background-color: #252551;
     color: white;
   }

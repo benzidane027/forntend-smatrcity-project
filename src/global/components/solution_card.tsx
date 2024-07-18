@@ -4,7 +4,7 @@ const CardSolution: React.FC = (props) => {
   return (
     <>
         <div className="Card_div">
-            <h1>Gestion de la publicité</h1>
+            <h2>Gestion de la publicité</h2>
             <div className="parameters">
                 <div className="parameter">
                     <p>Gestion de la publicité</p>
