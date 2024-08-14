@@ -7,6 +7,7 @@ import LeftBar from '../../../left_bar/main'
 
 import 'react-tabs/style/react-tabs.css';
 import NavBar from "../../../nav_bar/main";
+import Popup from "../../../../global/components/popup_component/popup";
 
 
 const Categorie = [
@@ -29,18 +30,23 @@ const Solutions = [
 ];
 const PageOne: React.FC = () => {
   const [tabIndex, setTabIndex] = useState(0);
+  const openpopup=()=>{
+    console.log('halawaaaaaaaaaaaa');
+    
+    return <Popup/>
+  }
   return (
 
     <>
         {/* page one <button onClick={()=>{solutionPagesNavigator("pageTwo")}}>hello</button> */}
-        
         {Categorie.map((cat)=>(
         <><div style={{ margin: '15px' }}><NavBar color={cat.color} title={cat.name}/></div><div className="cards_block">
             {Solutions.map((field) => (
               field.categorie==cat.id?<CardSolution title={field.title} numeriser={field.numerise} intelligent={field.intelligent} connecte={field.connecte} color={cat.color}/>:''
             ))}
           </div></>))}
-        
+        <button onClick={openpopup}>hello</button>
+        <Popup/>
     </>
 
 

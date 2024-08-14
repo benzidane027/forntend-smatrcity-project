@@ -1,0 +1,80 @@
+import { useState } from "react";
+import { Tabs, TabList, TabPanel, Tab } from "react-tabs";
+import "react-tabs/style/react-tabs.css";
+import ('./popup.css')
+const Popup: React.FC = () => {
+  const closepopup=()=>{
+    let a=document.getElementById('popup-box')
+    if(a!=null){
+      a.style.display='none'
+    }
+    
+  }
+  const [tabIndex, setTabIndex] = useState(0);
+  const[controle_id,setControle_id]=useState(20240524260023)
+  const[caracter,setCaracter]=useState('Intensité lumineuse')
+  const[listcara,setListcara]=useState([['10','10%'],['20','20%'],['30','30%'],['40','40%']])
+  const[listhistory,setListhistory]=useState([{'date':'2024-05-13','time':'23:20','value':20},
+  {'date':'2024-05-14','time':'02:20','value':30},
+  {'date':'2024-05-14','time':'05:20','value':0},
+  {'date':'2024-05-14','time':'20:20','value':30},
+  {'date':'2024-05-14','time':'22:20','value':60},
+  ])
+  return (
+    
+        <div className="popup-box" id="popup-box">
+            <div className="popup-inner">
+              <div className="btn_close" onClick={closepopup}>X</div>
+              <Tabs selectedIndex={tabIndex} onSelect={(index) => setTabIndex(index)}>
+                <TabList>
+                  <Tab>Manuelle</Tab>
+                  <Tab>Planification</Tab>
+                  <Tab>Creation planification</Tab>
+                </TabList>
+                <TabPanel>
+                  <div className="manuelle-box">
+                    <div className="left-box">
+                      <div>Controle ID: {controle_id}</div>
+                      <div className="cara-box">{caracter} : <select name="cars" id="cars">
+                                {listcara.map((e)=>(
+                                  <option value={e[0]}>{e[1]}</option>
+                                ) 
+                                )}
+                                
+                              </select>
+                              <div className="btns-box">
+                                  <div className="btn_cancel" onClick={closepopup}>Annuler</div>
+                                  <div className="space"></div>
+                                  <div className="btn_confirm" onClick={closepopup}>Confirmation</div>
+                              </div>
+                      </div>
+                      
+                    </div>
+                    <div className="middle-box">
+
+                    </div>
+                    <div className="right-box">
+                      <p>Historiques</p>
+                      <div className="history-table">
+                        {listhistory.map((v)=>(
+                          <div className="history-line">
+                            <div className="case-date">{v['date']}</div>
+                            <div className="case-houre">{v['time']}</div>
+                            <div className="case-value">{v['value']}%</div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                  
+                </TabPanel>
+                <TabPanel>Planification</TabPanel>
+                <TabPanel>Creation planification</TabPanel>
+              </Tabs>
+            </div>
+        </div>
+
+  );
+};
+
+export default Popup;
