@@ -18,7 +18,7 @@ const LeftBar: React.FC = () => {
             setListmenu(range(0,5).map(value=>_x==value)) 
             router.navigate(nav_to)}
     useEffect(()=>{
-        let location:string= router.state.location.pathname
+        const location:string= router.state.location.pathname
         setListmenu(range(0,5).map(value=>LOCATION.indexOf(location)==value)) 
     },[])
     return (
