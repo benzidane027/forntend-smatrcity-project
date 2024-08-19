@@ -4,7 +4,7 @@ import Dashboard from "./dashboard/main";
 import Admin from "./admin/main";
 import {Solution} from "./solutions/main";
 import Resource from "./resource/main";
-import Location from "./location/main"
+import Location from "./location/locations"
 //router.navigate(targetPath, options);
 
 
