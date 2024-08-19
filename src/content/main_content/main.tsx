@@ -5,6 +5,7 @@ import Admin from "./admin/main";
 import {Solution} from "./solutions/main";
 import Resource from "./resource/main";
 import Location from "./location/locations"
+import Map from "./location/main";
 //router.navigate(targetPath, options);
 
 
@@ -32,6 +33,10 @@ const router = createBrowserRouter([
   {
     path: "/location",
     element: <Location/>,
+  },
+  {
+    path: "/location/main",
+    element: <Map/>,
   },
 ]);
 

@@ -23,6 +23,7 @@ interface props {
   data: DataLine[][];
 }
 const DynamicTable: React.FC<props> = (props: props) => {
+  let rowIndex:number = 0 
   return (
     <div style={props.containerStyle} className="p-3">
       <table
@@ -32,8 +33,7 @@ const DynamicTable: React.FC<props> = (props: props) => {
         <thead>
           <tr style={props.headerStyle}>
             {props.fields.map((field) => (
-              <th className="text-center" style={field.style}>
-                {" "}
+              <th className="text-center" style={field.style} key={field.label}>
                 {field.label}
               </th>
             ))}
@@ -41,9 +41,10 @@ const DynamicTable: React.FC<props> = (props: props) => {
         </thead>
         <tbody>
           {props.data.map((data) => (
-            <tr>
+            <tr key={rowIndex++}>
               {data.map((line) => (
                 <td
+                key={line.label}
                   onClick={line.onTap}
                   className="text-center"
                   style={line.style}

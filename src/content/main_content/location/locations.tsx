@@ -1,26 +1,19 @@
 import { useState, useEffect, CSSProperties } from "react";
 import img from "../../../assets/neo2.jpeg";
 import { BeatLoader } from "react-spinners";
+import { useNavigate } from "react-router-dom";
+import { _Location } from "./interface";
 
 enum state {
   LOADING,
   SUCCESS,
   ERROR,
 }
-interface _Location {
-  address: string;
-  description: string;
-  lat: number;
-  lng: number;
-  location_id: number;
-  name: string;
-  parent_id: number;
-  shared_with: number[];
-  username: object[];
-}
+
 const Location: React.FC = () => {
   const [fetchingState, setFetchingState] = useState<state>(state.LOADING);
   const [Data, setData] = useState<Array<_Location>>([]);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const url = `${import.meta.env.VITE_API_HOST}:${
@@ -63,9 +56,9 @@ const Location: React.FC = () => {
       ) : (
         <div className="row row-cols-sm-1 row-cols-md-2 row-cols-lg-4">
           {Data.map((_: _Location) => (
-            <div className="col p-2 mb-3" key={_.location_id}>
+            <div className="col p-2 mb-3" key={_.location_id} onClick={()=>navigate("/location/main",{state:_})}>
               <div
-                className="text-center border shadow-sm rounded-4 "
+                className="text-center border shadow-sm rounded-4"
                 style={{
                   height: "200px",
                   backgroundImage: `url(${img})`,
