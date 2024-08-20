@@ -14,11 +14,12 @@ const Popup: React.FC = () => {
   const[controle_id,setControle_id]=useState(20240524260023)
   const[caracter,setCaracter]=useState('Intensité lumineuse')
   const[listcara,setListcara]=useState([['10','10%'],['20','20%'],['30','30%'],['40','40%']])
-  const[listhistory,setListhistory]=useState([{'date':'2024-05-13','time':'23:20','value':20},
-  {'date':'2024-05-14','time':'02:20','value':30},
-  {'date':'2024-05-14','time':'05:20','value':0},
-  {'date':'2024-05-14','time':'20:20','value':30},
-  {'date':'2024-05-14','time':'22:20','value':60},
+  const[listhistory,setListhistory]=useState([
+  {id:1,'date':'2024-05-13','time':'23:20','value':20},
+  {id:2,'date':'2024-05-14','time':'02:20','value':30},
+  {id:3,'date':'2024-05-14','time':'05:20','value':0},
+  {id:4,'date':'2024-05-14','time':'20:20','value':30},
+  {id:5,'date':'2024-05-14','time':'22:20','value':60},
   ])
   return (
     
@@ -36,8 +37,8 @@ const Popup: React.FC = () => {
                     <div className="left-box">
                       <div>Controle ID: {controle_id}</div>
                       <div className="cara-box">{caracter} : <select name="cars" id="cars">
-                                {listcara.map((e)=>(
-                                  <option value={e[0]}>{e[1]}</option>
+                                {listcara.map((e,index)=>(
+                                  <option key={index} value={e[0]}>{e[1]}</option>
                                 ) 
                                 )}
                                 
@@ -57,7 +58,7 @@ const Popup: React.FC = () => {
                       <p>Historiques</p>
                       <div className="history-table">
                         {listhistory.map((v)=>(
-                          <div className="history-line">
+                          <div key={v.id} className="history-line">
                             <div className="case-date">{v['date']}</div>
                             <div className="case-houre">{v['time']}</div>
                             <div className="case-value">{v['value']}%</div>
