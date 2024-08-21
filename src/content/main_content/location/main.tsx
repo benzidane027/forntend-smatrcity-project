@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useLocation } from "react-router-dom";
 import { _Location } from "./interface";
 import { Tabs, TabList, TabPanel, Tab } from "react-tabs";
-import Map from "../../../global/components/map/map";
+import Map from "../../../global/components/map";
 
 const LocationMain: React.FC = () => {
   const [tabIndex, setTabIndex] = useState(0);
@@ -31,7 +31,7 @@ const LocationMain: React.FC = () => {
             border: "1px solid black",
           }}
         >
-          <Map lat={51.505} lon={-0.09} position={[{x:51.505 , y:-0.09,label:"heloooo"}]} />
+          <Map lat={_location.lat} lng={_location.lng} position={[{x:_location.lat, y:_location.lng,label:_location.name}]} />
         </div>
       </TabPanel>
     </Tabs>

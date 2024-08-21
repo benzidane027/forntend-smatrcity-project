@@ -9,7 +9,7 @@ interface MapPosition {
 
 interface MapProps {
   lat: number;
-  lon: number;
+  lng: number;
   zoom?: number;
   position?: MapPosition[];
 }
@@ -17,7 +17,7 @@ interface MapProps {
 const Map = (props: MapProps) => {
   return (
     <MapContainer
-      center={[props.lat, props.lon]}
+      center={[props.lat, props.lng]}
       zoom={props.zoom ?? 25}
       scrollWheelZoom={false}
       style={{ width: "100%", height: "100%" }}
