@@ -1,27 +1,40 @@
+
+
 import { useState } from "react";
-import PageOne from "./pages/page_one";
-import PageTwo from "./pages/page_two";
+import { Tabs, TabList, TabPanel, Tab } from "react-tabs";
+import "react-tabs/style/react-tabs.css";
+import DynamicTable from "../../../global/components/dynamiq_table";
 
+const FIELDS = [
+  { label: "ID",  isLink: false, style: {border: "none"} },
+  { label: "route", isLink: false, style: {border: "none"} },
+  { label: "nmbr entrés", isLink: false, style:{border: "none"} },
+  { label: "nmbr sortie", isLink: false, style: {border: "none"}},
+  { label: "détails", isLink: false, style: {border: "none"} },
+];
 
-const Solution: React.FC = (props) => {
+const DATA = [
+  [{ label: "one",},{ label: "two",  },{ label: "three",  },{ label: "four",  },{ label: "five",  }],
+  [{ label: "one",},{ label: "two",  },{ label: "three",  },{ label: "four",  },{ label: "five",  }],
+  [{ label: "one",},{ label: "two",  },{ label: "three",  },{ label: "four",  },{ label: "five",  }],
+  [{ label: "one",},{ label: "two",  },{ label: "three",  },{ label: "four",  },{ label: "five",  }],
+  [{ label: "one",},{ label: "two",  },{ label: "three",  },{ label: "four",  },{ label: "five",  }],
+  
+];
+
+const SolutionMain: React.FC = () => {
+  const [tabIndex, setTabIndex] = useState(0);
   return (
-    <div className="p-1">
-      <div id="solution_navigator_pageOne" style={{ display: "block" }}>
-        <PageOne />
-      </div>
-      <div id="solution_navigator_pageTwo" style={{ display: "none" }}>
-        <PageTwo />
-      </div>
-    </div>
+    <Tabs selectedIndex={tabIndex} onSelect={(index) => setTabIndex(index)}>
+      <TabList>
+        <Tab>Statistiques</Tab>
+        <Tab>Map</Tab>
+      </TabList>
+      <TabPanel>
+        <DynamicTable fields={FIELDS} data={DATA} headerStyle={{border: "none"}} />
+      </TabPanel>
+      <TabPanel>two</TabPanel>
+    </Tabs>
   );
 };
-function solutionPagesNavigator(pageId: string) {
-  document
-    .querySelectorAll('[id^="solution_navigator_"]')
-    .forEach((e) => e.setAttribute("style", "display:none"));
-  document
-    .querySelector("#solution_navigator_" + pageId)
-    ?.setAttribute("style", "display:block");
-}
-
-export { Solution, solutionPagesNavigator };
+export default SolutionMain;

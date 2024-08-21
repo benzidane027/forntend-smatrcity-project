@@ -2,10 +2,11 @@ import { useState } from "react";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import Dashboard from "./dashboard/main";
 import Admin from "./admin/main";
-import {Solution} from "./solutions/main";
+import Solution from "./solutions/solution";
 import Resource from "./resource/main";
 import Location from "./location/locations"
 import LocationMain from "./location/main";
+import SolutionMain from "./solutions/main";
 //router.navigate(targetPath, options);
 
 
@@ -27,6 +28,10 @@ const router = createBrowserRouter([
     element: <Solution/>,
   },
   {
+    path: "/solutions/main",
+    element: <SolutionMain/>,
+  },
+  {
     path: "/resource",
     element: <Resource/>,
   },
@@ -41,7 +46,6 @@ const router = createBrowserRouter([
 ]);
 
 const Content: React.FC = () => {
-  console.log('routerrrrrr');
   
   return <div className="main-pages"><RouterProvider router={router} /></div>;
 };

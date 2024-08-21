@@ -1,11 +1,12 @@
 import { useState,useEffect } from "react";
-import {solutionPagesNavigator} from "../main"
-import CardSolution from "../../../../global/components/solution_card"
-import LeftBar from '../../../left_bar/main'
+//import {solutionPagesNavigator} from "../main"
+import CardSolution from "../../../global/components/solution_card"
+import LeftBar from '../../left_bar/main'
 import { BeatLoader } from "react-spinners";
 import 'react-tabs/style/react-tabs.css';
-import NavBar from "../../../nav_bar/main";
-import Popup from "../../../../global/components/popup_component/popup";
+import NavBar from "../../nav_bar/main";
+import Popup from "../../../global/components/popup_component/popup";
+import { useNavigate } from "react-router-dom";
 const apiHost = import.meta.env.VITE_API_HOST;
 const apiPort=import.meta.env.VITE_API_PORT
 
@@ -28,19 +29,20 @@ const Solutions = [
   {id:11,title:'Station de transport',numerise:true,intelligent:true,connecte:true,categorie:3},
 ];
 const levels={numerise:true,intelligent:true,connecte:true}
-const PageOne: React.FC = () => {
+const Solution: React.FC = () => {
   const [tabIndex, setTabIndex] = useState(0);
   const [solutions2, setSolutions2] = useState([]);
   const [loadingfetcheddata, setLoadingfetcheddata] = useState(true);
+  const navigate = useNavigate();
   const access=async()=>{
     console.log("access");
     
-    let server_data = new FormData();
-    let server_url=apiHost+':'+apiPort+'/api/token/'
+    const server_data = new FormData();
+    const server_url=apiHost+':'+apiPort+'/api/token/'
     server_data.append("username","neocity");
     server_data.append("password","kast123456789");
     try {
-      let request=await fetch(server_url, {
+      await fetch(server_url, {
         method: "POST",          
         body:server_data
       }).then((response)=>{
@@ -59,7 +61,7 @@ const PageOne: React.FC = () => {
     }/api/solution/`;
     const apiAccess = `Bearer ${import.meta.env.VITE_TEMP_ACCESS}`;
     try {
-      let request=await fetch(server_url, {
+      await fetch(server_url, {
         method: "GET",          
         headers: {
           Authorization: apiAccess,
@@ -93,9 +95,10 @@ const PageOne: React.FC = () => {
             size={20}
           />
         </div>):
-        (<div >{/* <div style={{ margin: '15px' }}><NavBar color={cat.color} title={cat.name}/></div> */}<div className="cards_block">
+        (<div >{/* <div style={{ margin: '15px' }}><NavBar color={cat.color} title={cat.name}/></div> */}
+        <div className="cards_block" onClick={()=>navigate("/solutions/main",)}>
             {solutions2.map((field) => (
-             <CardSolution key={field['solution_id']} title={field['name']} numeriser={levels.numerise} intelligent={levels.intelligent} connecte={levels.connecte} color='#257cff'/>
+             <CardSolution  key={field['solution_id']} title={field['name']} numeriser={levels.numerise} intelligent={levels.intelligent} connecte={levels.connecte} color='#257cff'/>
             ))}
           </div>
         <button onClick={openpopup}>hello</button>
@@ -110,4 +113,4 @@ const PageOne: React.FC = () => {
   );
 };
 
-export default PageOne;
+export default Solution;
