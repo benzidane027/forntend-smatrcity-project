@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-var-requires */
 const _jest= require("@jest/globals")
 
 _jest.describe('Sum function', () =>{
