@@ -124,6 +124,7 @@ h4{
   overflow: auto;
 }
 .Card_div {
+  cursor: pointer;
   margin: 20px;
   padding: 20px;
   width: 30%;
@@ -188,6 +189,7 @@ h4{
 .cards_block {
   display: flex;
   flex-wrap: wrap;
+  
 }
 .card-title{
   height: 50%;

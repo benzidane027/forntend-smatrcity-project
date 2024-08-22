@@ -96,9 +96,9 @@ const Solution: React.FC = () => {
           />
         </div>):
         (<div >{/* <div style={{ margin: '15px' }}><NavBar color={cat.color} title={cat.name}/></div> */}
-        <div className="cards_block" onClick={()=>navigate("/solutions/main",)}>
+        <div className="cards_block" >
             {solutions2.map((field) => (
-             <CardSolution  key={field['solution_id']} title={field['name']} numeriser={levels.numerise} intelligent={levels.intelligent} connecte={levels.connecte} color='#257cff'/>
+             <CardSolution click_action={()=>navigate("/solutions/main",{state:field})} key={field['solution_id']} title={field['name']} numeriser={levels.numerise} intelligent={levels.intelligent} connecte={levels.connecte} color='#257cff'/>
             ))}
           </div>
         <button onClick={openpopup}>hello</button>

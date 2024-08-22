@@ -1,17 +1,19 @@
 import { useState } from "react";
 import img from "../../assets/neo2.jpeg"
+import { Action } from "redux";
 interface props {
   title?: string;
   numeriser?:boolean,
   intelligent?:boolean,
   connecte?:boolean,
-  color?:string
+  color?:string,
+  click_action?:() => void
 }
 const CardSolution: React.FC <props>= (props: props) => {
   const default_color=props.color?.length?'linear-gradient(to right,'+props.color+', transparent), url('+img+')':"linear-gradient(to right, #257cff,transparent), url("+img+")"
   return (
     <>
-        <div className="Card_div" style={{backgroundImage:default_color}}>
+        <div className="Card_div" style={{backgroundImage:default_color}} onClick={props.click_action}>
             <div className="card-title"><h1>{props.title}</h1></div>
             <div className="parameters">
                 {props.numeriser?<div className="parameter">

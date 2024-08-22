@@ -1,6 +1,7 @@
 
 
 import { useState } from "react";
+import { useLocation } from "react-router-dom";
 import { Tabs, TabList, TabPanel, Tab } from "react-tabs";
 import "react-tabs/style/react-tabs.css";
 import DynamicTable from "../../../global/components/dynamiq_table";
@@ -24,6 +25,7 @@ const DATA = [
 
 const SolutionMain: React.FC = () => {
   const [tabIndex, setTabIndex] = useState(0);
+  const location = useLocation();
   return (
     <Tabs selectedIndex={tabIndex} onSelect={(index) => setTabIndex(index)}>
       <TabList>
@@ -33,7 +35,7 @@ const SolutionMain: React.FC = () => {
       <TabPanel>
         <DynamicTable fields={FIELDS} data={DATA} headerStyle={{border: "none"}} />
       </TabPanel>
-      <TabPanel>two</TabPanel>
+      <TabPanel>{location.state['name']}</TabPanel>
     </Tabs>
   );
 };
