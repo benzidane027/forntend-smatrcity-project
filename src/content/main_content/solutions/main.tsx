@@ -29,10 +29,10 @@ const DATA = [
   [{ label: "one",},{ label: "two",  },{ label: "three",  },{ label: "four",  },{ label: "five",  }],
   
 ];
-const FIELDS2={1:[{ label: "ID",  isLink: false, style: {border: "none"} }]}
+const FIELDS2:any={1:[{ label: "ID",  isLink: false, style: {border: "none"} }]}
 const SolutionMain: React.FC = () => {
   const [tabIndex, setTabIndex] = useState(0);
-  const [fields, setFields] = useState([]);
+  const [fields, setFields] = useState<any>([]);
   const [loadingfetcheddata, setLoadingfetcheddata] = useState(true);
   const location = useLocation();
   console.log(location.state);
