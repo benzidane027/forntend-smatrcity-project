@@ -33,11 +33,7 @@ const FIELDS2:any={}
 const DATA2:any={}
 const SolutionMain: React.FC = () => {
   const [tabIndex, setTabIndex] = useState(0);
-<<<<<<< HEAD
-  /* const [fields, setFields] = useState([]); */
-=======
-  // const [fields, setFields] = useState<any>([]);
->>>>>>> 91c4c8f (some dev)
+
   const [loadingfetcheddata, setLoadingfetcheddata] = useState(true);
   const location = useLocation();
   var fields:any;
@@ -57,16 +53,16 @@ const SolutionMain: React.FC = () => {
       }).then((response)=>{
         return response.json();        
       }).then((data)=>{
-<<<<<<< HEAD
+
         console.log(data);        
         fields=data['resources']          
-=======
+
         console.log('*****************************');     
         console.log('====================================');
         console.log(data);
         console.log('====================================');   
         fields=data['resources']         
->>>>>>> 91c4c8f (some dev)
+
       })
       filteratt()
     } catch (e) {
