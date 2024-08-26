@@ -29,12 +29,14 @@ const DATA = [
   [{ label: "one",},{ label: "two",  },{ label: "three",  },{ label: "four",  },{ label: "five",  }],
   
 ];
-const FIELDS2={1:[{ label: "ID",  isLink: false, style: {border: "none"} }]}
+const FIELDS2:any={}
+const DATA2:any={}
 const SolutionMain: React.FC = () => {
   const [tabIndex, setTabIndex] = useState(0);
-  const [fields, setFields] = useState([]);
+  /* const [fields, setFields] = useState([]); */
   const [loadingfetcheddata, setLoadingfetcheddata] = useState(true);
   const location = useLocation();
+  var fields:any;
   console.log(location.state);
   const getCpAtt2=async()=>{
     const server_url = `${import.meta.env.VITE_API_HOST}:${
@@ -52,7 +54,7 @@ const SolutionMain: React.FC = () => {
         return response.json();        
       }).then((data)=>{
         console.log(data);        
-        setFields(data['resources'])           
+        fields=data['resources']          
       })
     } catch (e) {
       console.log({"error":"server error"});
