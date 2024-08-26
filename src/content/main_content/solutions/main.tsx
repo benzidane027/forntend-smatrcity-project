@@ -33,7 +33,11 @@ const FIELDS2:any={}
 const DATA2:any={}
 const SolutionMain: React.FC = () => {
   const [tabIndex, setTabIndex] = useState(0);
+<<<<<<< HEAD
   /* const [fields, setFields] = useState([]); */
+=======
+  // const [fields, setFields] = useState<any>([]);
+>>>>>>> 91c4c8f (some dev)
   const [loadingfetcheddata, setLoadingfetcheddata] = useState(true);
   const location = useLocation();
   var fields:any;
@@ -53,9 +57,18 @@ const SolutionMain: React.FC = () => {
       }).then((response)=>{
         return response.json();        
       }).then((data)=>{
+<<<<<<< HEAD
         console.log(data);        
         fields=data['resources']          
+=======
+        console.log('*****************************');     
+        console.log('====================================');
+        console.log(data);
+        console.log('====================================');   
+        fields=data['resources']         
+>>>>>>> 91c4c8f (some dev)
       })
+      filteratt()
     } catch (e) {
       console.log({"error":"server error"});
     }
@@ -86,27 +99,28 @@ const SolutionMain: React.FC = () => {
       }      
     })
     myPromise.then(result=>{
-      console.log(fields);
-      console.log(FIELDS2);    
-      console.log(fields.length);
+      // console.log(fields);
+      // console.log(FIELDS2);    
+      // console.log(fields.length);
       setLoadingfetcheddata(false)
     }).catch(error => {
       console.error('There has been a problem with your fetch operation:', error);
     });
   };
   useEffect(() => {
-    new Promise(async(resolve,reject)=>{
-      console.log('promiseeeeee2222');
-      await getCpAtt2()
-      const success = true;
-      if (success) {
-        resolve('Successs!');
-      } else {
-        reject('Error!');
-      }
-    }).then((result)=>{
-      filteratt()
-    })
+     getCpAtt2()
+    // new Promise(async(resolve,reject)=>{
+    //   console.log('promiseeeeee2222');
+     
+    //   const success = true;
+    //   if (success) {
+    //     resolve('Successs!');
+    //   } else {
+    //     reject('Error!');
+    //   }
+    // }).then((result)=>{
+     
+    // })
     
     
     

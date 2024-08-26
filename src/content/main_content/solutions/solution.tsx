@@ -48,11 +48,11 @@ const Solution: React.FC = () => {
       }).then((response)=>{
         return response.json();        
       }).then((data)=>{
-        console.log(data['access']);
+        // console.log(data['access']);
         
       })
     } catch (e) {
-      console.log({"error":"server error"});
+      // console.log({"error":"server error"});
     }
   }
   const solutions=async()=>{
@@ -74,14 +74,14 @@ const Solution: React.FC = () => {
         setLoadingfetcheddata(false)    
       })
     } catch (e) {
-      console.log({"error":"server error"});
+      // console.log({"error":"server error"});
     }
   }
   useEffect(() => {
     solutions()
   },[])
   const openpopup=()=>{
-    console.log('halawaaaaaaaaaaaa');
+    // console.log('halawaaaaaaaaaaaa');
     <Popup/>
   }
   return (
