@@ -1,5 +1,3 @@
-
-
 import { Key, useState,useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { Tabs, TabList, TabPanel, Tab } from "react-tabs";
@@ -33,7 +31,7 @@ const FIELDS2:any={}
 const DATA2:any={}
 const SolutionMain: React.FC = () => {
   const [tabIndex, setTabIndex] = useState(0);
-
+  /* const [fields, setFields] = useState([]); */
   const [loadingfetcheddata, setLoadingfetcheddata] = useState(true);
   const location = useLocation();
   var fields:any;
@@ -53,18 +51,9 @@ const SolutionMain: React.FC = () => {
       }).then((response)=>{
         return response.json();        
       }).then((data)=>{
-
         console.log(data);        
         fields=data['resources']          
-
-        console.log('*****************************');     
-        console.log('====================================');
-        console.log(data);
-        console.log('====================================');   
-        fields=data['resources']         
-
       })
-      filteratt()
     } catch (e) {
       console.log({"error":"server error"});
     }
@@ -95,28 +84,27 @@ const SolutionMain: React.FC = () => {
       }      
     })
     myPromise.then(result=>{
-      // console.log(fields);
-      // console.log(FIELDS2);    
-      // console.log(fields.length);
+      console.log(fields);
+      console.log(FIELDS2);    
+      console.log(fields.length);
       setLoadingfetcheddata(false)
     }).catch(error => {
       console.error('There has been a problem with your fetch operation:', error);
     });
   };
   useEffect(() => {
-     getCpAtt2()
-    // new Promise(async(resolve,reject)=>{
-    //   console.log('promiseeeeee2222');
-     
-    //   const success = true;
-    //   if (success) {
-    //     resolve('Successs!');
-    //   } else {
-    //     reject('Error!');
-    //   }
-    // }).then((result)=>{
-     
-    // })
+    new Promise(async(resolve,reject)=>{
+      console.log('promiseeeeee2222');
+      await getCpAtt2()
+      const success = true;
+      if (success) {
+        resolve('Successs!');
+      } else {
+        reject('Error!');
+      }
+    }).then((result)=>{
+      filteratt()
+    })
     
     
     
