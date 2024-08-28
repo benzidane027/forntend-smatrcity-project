@@ -1,10 +1,11 @@
 import { Key, useState,useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation ,useNavigate} from "react-router-dom";
 import { Tabs, TabList, TabPanel, Tab } from "react-tabs";
 import "react-tabs/style/react-tabs.css";
 import DynamicTable from "../../../global/components/dynamiq_table";
 import "../../../global/styles/solution.css"
 import { BeatLoader } from "react-spinners";
+import Map from "../../../global/components/map";
 
 interface cp{
   control_point_id:string,
@@ -29,9 +30,12 @@ const DATA = [
 ];
 const FIELDS2:any={}
 const DATA2:any={}
+const LOCATIONS:any=[]
+var DEFAULTLOCATION:any={}
 const SolutionMain: React.FC = () => {
   const [tabIndex, setTabIndex] = useState(0);
   /* const [fields, setFields] = useState([]); */
+  const navigate = useNavigate();
   const [loadingfetcheddata, setLoadingfetcheddata] = useState(true);
   const location = useLocation();
   var fields:any;
@@ -77,6 +81,34 @@ const SolutionMain: React.FC = () => {
               }
             }
           }
+          for (var i=0;i<location.state['controlpoint_set'].length;i++){
+            let loc={x:location.state['controlpoint_set'][i]['lat'],y:location.state['controlpoint_set'][i]['lng'],label:location.state['controlpoint_set'][i]['name']}
+            LOCATIONS.push(loc)
+          }
+          for (var i=0;i<location.state['controlpoint_set'].length;i++){
+            DATA2[location.state['controlpoint_set'][i]['control_point_id']]=[]
+            for(var j=0;j<fields.length;j++){
+              let d:any=[]
+              let res={label:fields[j].resource_id}
+              d.push(res)
+              if (fields[j].ControlPoint==location.state['controlpoint_set'][i]['control_point_id']){
+                let loc={x:fields[j].lat,y:fields[j].lng,label:fields[j].name}
+                LOCATIONS.push(loc)
+                for (var m=0;m<fields[j].resourceattribute_set.length;m++){
+                  let att={ label:fields[j].resourceattribute_set[m].name,  isLink: false, style: {border: "none"} }
+                  res={label:fields[j].resourceattribute_set[m].value}
+                  d.push(res)
+                }
+                DATA2[location.state['controlpoint_set'][i]['control_point_id']].push(d)
+              }
+            }
+          }
+          
+          console.log('locationsssssssssssss');
+          console.log(LOCATIONS);
+          DEFAULTLOCATION=LOCATIONS[0]
+          
+          
         }
         resolve('success!');
       } else {
@@ -130,14 +162,30 @@ const SolutionMain: React.FC = () => {
               {/* {data['controlpointattribute_set'].map((res:any)=>(
                 <div className="cp_parameters">{res['value']}</div>
               ))} */}
-              <div className="cp_button">Configuration</div>
+              <div className="cp_button" onClick={()=>navigate("/solutions/main/cpconfig",{state:data})}>Configuration</div>
             </div>
-            <DynamicTable  fields={FIELDS2[data['control_point_id']]} data={DATA} headerStyle={{border: "none"}} />
+            <DynamicTable  fields={FIELDS2[data['control_point_id']]} data={DATA2[data['control_point_id']]} headerStyle={{border: "none"}} />
           </div>                  
         )))}
                 
       </TabPanel>
-      <TabPanel>{location.state['name']}</TabPanel>
+      <TabPanel>
+      <div
+          className=""
+          style={{
+            height: "80vh",
+            width: "100%",
+            overflow: "hidden",
+            border: "1px solid black",
+          }}
+        >
+          <Map
+            lat={DEFAULTLOCATION.x}
+            lng={DEFAULTLOCATION.y}
+            position={LOCATIONS}
+          />
+        </div>
+      </TabPanel>
     </Tabs>
   );
 };

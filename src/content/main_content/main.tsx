@@ -7,6 +7,7 @@ import Resource from "./resource/main";
 import Location from "./location/locations"
 import LocationMain from "./location/main";
 import SolutionMain from "./solutions/main";
+import CPConfig from "./solutions/cp_config";
 //router.navigate(targetPath, options);
 
 
@@ -30,6 +31,10 @@ const router = createBrowserRouter([
   {
     path: "/solutions/main",
     element: <SolutionMain/>,
+  },
+  {
+    path: "/solutions/main/cpconfig",
+    element: <CPConfig/>,
   },
   {
     path: "/resource",
