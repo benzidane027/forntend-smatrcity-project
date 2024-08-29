@@ -57,7 +57,7 @@ const MainContent: React.FC = () => {
     })
       .then((data) => {
         if (data.status == 200)
-          data.json().then((data) => login(data.access, refreshToken));
+          return data.json().then((data) => login(data.access, refreshToken));
         logout();
       })
       .catch((data) => {
