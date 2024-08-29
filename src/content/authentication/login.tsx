@@ -14,31 +14,52 @@ enum state {
 }
 
 const Login: React.FC = () => {
-  const { isLogin, login } = useContext(UserContext);
+  const { login } = useContext(UserContext);
 
   const [fetchingState, setFetchingState] = useState<state>(state.NO_STATE);
   const [userValidation, setUserValidation] = useState<string>("");
   const [passValidation, setPassValidation] = useState<string>("");
+  const [serverValidation, setServerValidation] = useState<string>("");
 
   const usernameInputRef = useRef<HTMLInputElement>(null);
   const passwordInputRef = useRef<HTMLInputElement>(null);
+  const serverMsgRef = useRef<HTMLButtonElement>(null);
 
   const _login = () => {
+    const username = usernameInputRef.current?.value;
+    const password = passwordInputRef.current?.value;
+    
     setFetchingState(state.LOADING);
-    if (!isValidate()) return setFetchingState(state.ERROR);
+    setServerValidation("");
+    serverMsgRef.current?.classList.remove("is-invalid");
+
+    if (!isValidate()) return setFetchingState(state.NO_STATE);
 
     const url = `${import.meta.env.VITE_API_HOST}:${
       import.meta.env.VITE_API_PORT
     }/api/token/`;
 
-    // fetch(url, {
-    //   method: "POST",
-    //   headers: { "content-type": "application/json" },
-    //   body: JSON.stringify({
-    //     username: "admin",
-    //     password: "admin",
-    //   }),
-    // });
+    fetch(url, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        username: username,
+        password: password,
+      }),
+    })
+      .then((data) => {
+        if (data.status == 200)
+          return data.json().then((data) => login(data.access, data.refresh));
+        setFetchingState(state.NO_STATE);
+        serverMsgRef.current?.classList.add("is-invalid");
+        setServerValidation(
+          "user not found . please update your login information"
+        );
+      })
+      .catch((data) => {
+        setServerValidation("please try again later");
+        setFetchingState(state.NO_STATE);
+      });
   };
   const isValidate = () => {
     const username = usernameInputRef.current?.value;
@@ -48,18 +69,34 @@ const Login: React.FC = () => {
     let passwordError: string[] = [];
 
     if (username!.length < 5 || username!.length > 20) {
-      usernameError.push("username should be between 5-20 characters");
+      usernameError.push("username should be between 5-20 character");
     }
     if (!/^[a-zA-Z0-9]+$/.test(username!)) {
       usernameError.push("username should be contain only alphabet or numeric");
     }
-
     if (usernameError.length) {
       setUserValidation(usernameError.join(" , "));
       usernameInputRef.current?.classList.add("is-invalid");
     } else {
       setUserValidation("");
       usernameInputRef.current?.classList.remove("is-invalid");
+    }
+    if (password!.length < 8) {
+      passwordError.push("password should be more than 8 character");
+    }
+    if (!/[A-Z]/.test(password!)) {
+      passwordError.push(
+        "password should has at least one uppercase case letter"
+      );
+    }
+    if (!/[a-z]/.test(password!)) {
+      passwordError.push("password should has at least one lower case letter");
+    }
+    if (!/\d/.test(password!)) {
+      passwordError.push("password should has at least one digits");
+    }
+    if (!/[^a-zA-Z0-9]/.test(password!)) {
+      passwordError.push("password should has at least one special character");
     }
 
     if (passwordError.length) {
@@ -81,6 +118,7 @@ const Login: React.FC = () => {
           borderImage:
             "linear-gradient(to top, rgba(108,219,141,0) 25%,#0d6efd 25%,#0d6efd 75%,rgba(108,219,141,0) 75%)",
           borderImageSlice: 1,
+          transition: "width 300ms ease-in-out",
         }}
       >
         <div className="h-100 d-flex justify-content-center align-items-center flex-column">
@@ -103,7 +141,10 @@ const Login: React.FC = () => {
         </div>
       </div>
 
-      <div className="col-sm-12 col-md-6">
+      <div
+        className="col-sm-12 col-md-6"
+        style={{ transition: "width 300ms ease-in-out" }}
+      >
         <div className="h-100 d-flex justify-content-center align-items-center flex-column">
           <div className="col-7 col-sm-6 col-md-9 col-lg-6">
             <span className="text-primary fw-bold">username</span>
@@ -132,8 +173,9 @@ const Login: React.FC = () => {
           <div className="col-7 col-sm-6 col-md-9 col-lg-6">
             <button
               type="button"
-              className="btn btn-primary w-100 fw-bold"
+              className="btn btn-primary w-100 fw-bold is-invalid"
               onClick={_login}
+              ref={serverMsgRef}
             >
               {fetchingState == state.LOADING ? (
                 <BeatLoader color="white" size={10} />
@@ -141,6 +183,12 @@ const Login: React.FC = () => {
                 "Login"
               )}
             </button>
+            <div
+              id="validationServer03Feedback"
+              className="invalid-feedback text-center"
+            >
+              <small> {serverValidation}</small>
+            </div>
           </div>
         </div>
       </div>
