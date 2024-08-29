@@ -101,7 +101,7 @@ const Solution: React.FC = () => {
              <CardSolution click_action={()=>navigate("/solutions/main",{state:field})} key={field['solution_id']} title={field['name']} numeriser={levels.numerise} intelligent={levels.intelligent} connecte={levels.connecte} color='#257cff'/>
             ))}
           </div>
-        <button onClick={openpopup}>hello</button>
+        {/* <button onClick={openpopup}>hello</button> */}
         {/* <Popup/> */}</div>)
         
           }

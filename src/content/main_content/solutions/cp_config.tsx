@@ -1,4 +1,4 @@
-import { Key, useState,useEffect } from "react";
+import { Key, useState,useEffect ,useRef} from "react";
 import { useLocation } from "react-router-dom";
 import { Tabs, TabList, TabPanel, Tab } from "react-tabs";
 import "react-tabs/style/react-tabs.css";
@@ -9,6 +9,11 @@ import { BeatLoader } from "react-spinners";
 const CPConfig: React.FC = () => {
     const [tabIndex, setTabIndex] = useState(0);
     const location = useLocation();
+    const a=useRef(null)
+    const confirmaction=()=>{
+      location.state['controlpointattribute_set'].map((data:any)=>{console.log(data);}
+      )
+    }
     return (
         <Tabs selectedIndex={tabIndex} onSelect={(index) => setTabIndex(index)}>
           <TabList>
@@ -25,8 +30,10 @@ const CPConfig: React.FC = () => {
             <div className="p-3 d-flex  align-items-center">
                 {location.state['controlpointattribute_set'].map((data:any)=>(
                     <div className="col-sm-1 col-md-2">
-                        <p className="text-center">{data['name']}</p>
-                        <p className="text-center">{data['value']}</p>
+                        <p >{data['name']}</p>
+                        <input className="w-50 justify-content-center form-control" type="text" id={data['controlPointAttribute_id']} name="att" defaultValue={data['value']} onInput={(e) => {console.log(e.target!.value);
+                        }}></input>
+                        {/* <p className="text-center">{data['value']}</p> */}
                     </div>
                 ))}                
             </div>
@@ -36,7 +43,7 @@ const CPConfig: React.FC = () => {
                 </div>
                 <div className="col-sm-1 col-md-1"></div>
                 <div className="col-sm-2 col-md-2">
-                            <div className="text-center bg-success p-3 text-white rounded-4 fw-bold " style={{cursor:"pointer"}}>Confirmer</div>
+                            <div className="text-center bg-success p-3 text-white rounded-4 fw-bold " onClick={confirmaction} style={{cursor:"pointer"}}>Confirmer</div>
                 </div>
                 </div>
             </div>    

@@ -6,7 +6,7 @@ import UserContext from "../global/hooks/userContext";
 import Login from "./authentication/login";
 
 const MainContent: React.FC = () => {
-  const [isLogin, setIsLogin] = useState(false);
+  const [isLogin, setIsLogin] = useState(true);
   const [accessToken, setAccessToken] = useState("");
 
   const login = () => { setIsLogin(false);};
