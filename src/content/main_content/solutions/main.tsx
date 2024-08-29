@@ -6,6 +6,7 @@ import DynamicTable from "../../../global/components/dynamiq_table";
 import "../../../global/styles/solution.css"
 import { BeatLoader } from "react-spinners";
 import Map from "../../../global/components/map";
+import Popup from "../../../global/components/popup_component/popup";
 
 interface cp{
   control_point_id:string,
@@ -21,7 +22,7 @@ const FIELDS = [
 ];
 
 const DATA = [
-  [{ label: "one",},{ label: "two",  },{ label: "three",  },{ label: "four",  },{ label: "five",  }],
+  [{ label: "one",},{ label: "two",onTap:()=>{console.log('hhhhhhhhhhhhhhhhhh');}  },{ label: "three",  },{ label: "four",  },{ label: "five",  }],
   [{ label: "one",},{ label: "two",  },{ label: "three",  },{ label: "four",  },{ label: "five",  }],
   [{ label: "one",},{ label: "two",  },{ label: "three",  },{ label: "four",  },{ label: "five",  }],
   [{ label: "one",},{ label: "two",  },{ label: "three",  },{ label: "four",  },{ label: "five",  }],
@@ -34,6 +35,16 @@ const LOCATIONS:any=[]
 var DEFAULTLOCATION:any={}
 const SolutionMain: React.FC = () => {
   const [tabIndex, setTabIndex] = useState(0);
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
+  const [popupdata,setPopupdata]= useState({});
+  const openPopup = (data:Object) => {
+    console.log(data);    
+    setPopupdata(data)
+    setIsPopupOpen(true);
+    console.log('mdrrrrrrrr');
+    
+  }
+  const closePopup = () => setIsPopupOpen(false);
   /* const [fields, setFields] = useState([]); */
   const navigate = useNavigate();
   const [loadingfetcheddata, setLoadingfetcheddata] = useState(true);
@@ -89,14 +100,15 @@ const SolutionMain: React.FC = () => {
             DATA2[location.state['controlpoint_set'][i]['control_point_id']]=[]
             for(var j=0;j<fields.length;j++){
               let d:any=[]
-              let res={label:fields[j].resource_id}
+              let res={label:fields[j].resource_id,onTap:()=>void(0)}
               d.push(res)
               if (fields[j].ControlPoint==location.state['controlpoint_set'][i]['control_point_id']){
                 let loc={x:fields[j].lat,y:fields[j].lng,label:fields[j].name}
                 LOCATIONS.push(loc)
                 for (var m=0;m<fields[j].resourceattribute_set.length;m++){
                   let att={ label:fields[j].resourceattribute_set[m].name,  isLink: false, style: {border: "none"} }
-                  res={label:fields[j].resourceattribute_set[m].value}
+                  console.log(fields[j]);                  
+                  res={label:fields[j].resourceattribute_set[m].value,onTap:()=>{openPopup(fields[j])}}
                   d.push(res)
                 }
                 DATA2[location.state['controlpoint_set'][i]['control_point_id']].push(d)
@@ -162,12 +174,13 @@ const SolutionMain: React.FC = () => {
               {/* {data['controlpointattribute_set'].map((res:any)=>(
                 <div className="cp_parameters">{res['value']}</div>
               ))} */}
-              <div className="cp_button" onClick={()=>navigate("/solutions/main/cpconfig",{state:data})}>Configuration</div>
+              <div className="cp_button" onClick={()=>navigate("/solutions/main/cpconfig",{state:[data,location.state]})}>Configuration</div>
             </div>
             <DynamicTable  fields={FIELDS2[data['control_point_id']]} data={DATA2[data['control_point_id']]} headerStyle={{border: "none"}} />
+            <Popup  data={popupdata} isopen={isPopupOpen} onclose={closePopup} /> 
           </div>                  
         )))}
-                
+          
       </TabPanel>
       <TabPanel>
       <div

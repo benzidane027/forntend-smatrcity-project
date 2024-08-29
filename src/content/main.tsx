@@ -26,8 +26,8 @@ const AfterLogin = () => (
 const BeforeLogin = () => <Login />;
 
 const MainContent: React.FC = () => {
-  const [isLogin, setIsLogin] = useState(false);
-  const [checkingIsLogin, setCheckingIsLogin] = useState(true);
+  const [isLogin, setIsLogin] = useState(true);
+  const [checkingIsLogin, setCheckingIsLogin] = useState(false);
   const [accessToken, setAccessToken] = useState("");
 
   const login = (accessToken: string, refreshToken: string) => {

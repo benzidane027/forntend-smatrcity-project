@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Tabs, TabList, TabPanel, Tab } from "react-tabs";
 import "react-tabs/style/react-tabs.css";
 import ('./popup.css')
-const Popup: React.FC = () => {
+const Popup: React.FC<any> = (props:{data:string,isopen:boolean,onclose:()=>null}) => {
   const closepopup=()=>{
     let a=document.getElementById('popup-box')
     if(a!=null){
@@ -10,6 +10,8 @@ const Popup: React.FC = () => {
     }
     
   }
+  console.log(props.data);
+  
   const [tabIndex, setTabIndex] = useState(0);
   const[controle_id,setControle_id]=useState(20240524260023)
   const[caracter,setCaracter]=useState('Intensité lumineuse')
@@ -21,11 +23,12 @@ const Popup: React.FC = () => {
   {id:4,'date':'2024-05-14','time':'20:20','value':30},
   {id:5,'date':'2024-05-14','time':'22:20','value':60},
   ])
+  if (!props.isopen) return null;
   return (
     
         <div className="popup-box" id="popup-box">
             <div className="popup-inner">
-              <div className="btn_close" onClick={closepopup}>X</div>
+              <div className="btn_close" onClick={props.onclose}>X</div>
               <Tabs selectedIndex={tabIndex} onSelect={(index) => setTabIndex(index)}>
                 <TabList>
                   <Tab>Manuelle</Tab>
@@ -44,9 +47,9 @@ const Popup: React.FC = () => {
                                 
                               </select>
                               <div className="btns-box">
-                                  <div className="btn_cancel" onClick={closepopup}>Annuler</div>
+                                  <div className="btn_cancel" onClick={props.onclose}>Annuler</div>
                                   <div className="space"></div>
-                                  <div className="btn_confirm" onClick={closepopup}>Confirmation</div>
+                                  <div className="btn_confirm" onClick={props.onclose}>Confirmation</div>
                               </div>
                       </div>
                       
