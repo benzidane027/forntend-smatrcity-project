@@ -86,7 +86,7 @@ const Login: React.FC = () => {
     }
     if (!/[A-Z]/.test(password!)) {
       passwordError.push(
-        "password should has at least one uppercase case letter"
+        "password should has at least one upper case  letter"
       );
     }
     if (!/[a-z]/.test(password!)) {
@@ -162,7 +162,7 @@ const Login: React.FC = () => {
             <span className="text-primary fw-bold">password</span>
             <input
               ref={passwordInputRef}
-              type="text"
+              type="password"
               className="form-control bg-secondary bg-opacity-25"
               aria-describedby="basic-addon1"
             />
