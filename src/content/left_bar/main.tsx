@@ -13,6 +13,7 @@ import { router } from "../main_content/main";
 import neocity from "../../assets/neocity.svg";
 import { range } from "../../utils/main";
 import UserContext from "../../global/hooks/userContext";
+import imgLogo from "../../assets/logo_algeria.png";
 
 const LOCATION = [
   "/dashboard",
@@ -37,7 +38,12 @@ const LeftBar: React.FC = () => {
   }, []);
   return (
     <div className="LeftBar">
-      <h2>Wilaya de Mostaganem</h2>
+      <div className="d-flex flex-row justify-content-center align-items-center ">
+        <img src={imgLogo} width={50} />
+        <span className="fs-5 fw-bold text-white ms-3">
+          Wilaya <br /> d'Alger
+        </span>
+      </div>
       <div className="Menubox">
         <div
           className={listmenu[0] == false ? "my-btn-box" : "my-btn-box-clicked"}
