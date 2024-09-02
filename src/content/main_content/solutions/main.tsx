@@ -107,8 +107,10 @@ const SolutionMain: React.FC = () => {
                 LOCATIONS.push(loc)
                 for (var m=0;m<fields[j].resourceattribute_set.length;m++){
                   let att={ label:fields[j].resourceattribute_set[m].name,  isLink: false, style: {border: "none"} }
-                  console.log(fields[j]);                  
-                  res={label:fields[j].resourceattribute_set[m].value,onTap:()=>{openPopup(fields[j])}}
+                  console.log("olmooo");                  
+                  console.log(fields[j]);
+                  let a=   fields[j]             
+                  res={label:fields[j].resourceattribute_set[m].value,onTap:()=>{openPopup(a)}}
                   d.push(res)
                 }
                 DATA2[location.state['controlpoint_set'][i]['control_point_id']].push(d)

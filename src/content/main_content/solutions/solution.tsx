@@ -80,12 +80,7 @@ const Solution: React.FC = () => {
   useEffect(() => {
     solutions()
   },[])
-  const openpopup=()=>{
-    // console.log('halawaaaaaaaaaaaa');
-    <Popup/>
-  }
   return (
-
     <>
         {/* page one <button onClick={()=>{solutionPagesNavigator("pageTwo")}}>hello</button> */}
         {loadingfetcheddata?(<div className="d-flex justify-content-center">
@@ -101,15 +96,9 @@ const Solution: React.FC = () => {
              <CardSolution click_action={()=>navigate("/solutions/main",{state:field})} key={field['solution_id']} title={field['name']} numeriser={levels.numerise} intelligent={levels.intelligent} connecte={levels.connecte} color='#257cff'/>
             ))}
           </div>
-        {/* <button onClick={openpopup}>hello</button> */}
-        {/* <Popup/> */}</div>)
-        
-          }
-        
+        </div>)        
+          }        
     </>
-
-
-
   );
 };
 
