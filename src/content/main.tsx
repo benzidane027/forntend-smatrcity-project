@@ -26,8 +26,10 @@ const AfterLogin = () => (
 const BeforeLogin = () => <Login />;
 
 const MainContent: React.FC = () => {
-  const [isLogin, setIsLogin] = useState(true);
-  const [checkingIsLogin, setCheckingIsLogin] = useState(false);
+  const skipLogin=  import.meta.env.VITE_SKIP_LOGIN == "yes"
+  
+  const [isLogin, setIsLogin] = useState(skipLogin?true:false);
+  const [checkingIsLogin, setCheckingIsLogin] = useState(skipLogin?false:true);
   const [accessToken, setAccessToken] = useState("");
 
   const login = (accessToken: string, refreshToken: string) => {
@@ -40,6 +42,7 @@ const MainContent: React.FC = () => {
     setIsLogin(false);
     setCheckingIsLogin(false);
     localStorage.removeItem("smart-city-key");
+    window.location.href="/"
   };
   const checkToken = () => {
     const url = `${import.meta.env.VITE_API_HOST}:${
@@ -66,7 +69,7 @@ const MainContent: React.FC = () => {
   };
 
   useEffect(() => {
-    checkToken();
+    checkToken();    
   }, []);
 
   return (

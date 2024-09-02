@@ -2,7 +2,7 @@
 import { useContext, useRef, useState } from "react";
 import { Button } from "react-bootstrap";
 import UserContext from "../../global/hooks/userContext";
-import img from "../../assets/logo_algeria.png";
+import imgLogo from "../../assets/logo_algeria.png";
 import neocityImg from "../../assets/neocity.png";
 import { BeatLoader } from "react-spinners";
 
@@ -86,7 +86,7 @@ const Login: React.FC = () => {
     }
     if (!/[A-Z]/.test(password!)) {
       passwordError.push(
-        "password should has at least one uppercase case letter"
+        "password should has at least one upper case  letter"
       );
     }
     if (!/[a-z]/.test(password!)) {
@@ -123,7 +123,7 @@ const Login: React.FC = () => {
       >
         <div className="h-100 d-flex justify-content-center align-items-center flex-column">
           <div className="d-flex flex-row justify-content-center align-items-center ">
-            <img src={img} width={95} />
+            <img src={imgLogo} width={95} />
             <span className="fs-1 fw-bold text-primary ms-3">
               Wilaya <br /> d'Alger
             </span>
@@ -162,7 +162,7 @@ const Login: React.FC = () => {
             <span className="text-primary fw-bold">password</span>
             <input
               ref={passwordInputRef}
-              type="text"
+              type="password"
               className="form-control bg-secondary bg-opacity-25"
               aria-describedby="basic-addon1"
             />
