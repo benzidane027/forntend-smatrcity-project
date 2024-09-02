@@ -8,5 +8,8 @@ interface _Location {
     parent_id: number;
     shared_with: number[];
     username: object[];
+    solution_set: object[];
   }
-  export type {_Location}
+
+  
+  export type {_Location,}

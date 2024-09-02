@@ -19,7 +19,7 @@ const Map = (props: MapProps) => {
     <MapContainer
       center={[props.lat, props.lng]}
       zoom={props.zoom ?? 25}
-      scrollWheelZoom={false}
+      scrollWheelZoom={true}
       style={{ width: "100%", height: "100%" }}
       attributionControl={false}
     >
