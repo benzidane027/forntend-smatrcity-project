@@ -26,7 +26,7 @@ const AfterLogin = () => (
 const BeforeLogin = () => <Login />;
 
 const MainContent: React.FC = () => {
-  const skipLogin=  import.meta.env.VITE_SKIP_LOGIN == "yes"
+  const skipLogin=  import.meta.env.VITE_SKIP_LOGIN == "YES"
   
   const [isLogin, setIsLogin] = useState(skipLogin?true:false);
   const [checkingIsLogin, setCheckingIsLogin] = useState(skipLogin?false:true);

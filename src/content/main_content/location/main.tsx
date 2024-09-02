@@ -1,15 +1,25 @@
-import { useState } from "react";
-import { useLocation } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { _Location } from "./interface";
 import { Tabs, TabList, TabPanel, Tab } from "react-tabs";
 import Map from "../../../global/components/map";
 import img from "../../../assets/neo2.jpeg";
 import NavBar from "../../nav_bar/main";
+import CardSolution from "../../../global/components/solution_card";
 
+const levels = { numerise: true, intelligent: true, connecte: true };
+
+interface Any {
+  solution_id: string | undefined;
+}
 const LocationMain: React.FC = () => {
+  const navigate = useNavigate();
   const [tabIndex, setTabIndex] = useState(0);
   const location = useLocation();
   const _location: _Location = location.state;
+  useEffect(() => {
+    console.log(_location);
+  }, []);
 
   return (
     <Tabs
@@ -22,8 +32,8 @@ const LocationMain: React.FC = () => {
         <Tab>Map</Tab>
       </TabList>
 
-      <TabPanel  >
-        <div className="m-3" >
+      <TabPanel>
+        <div className="m-3">
           <div className="fw-bold">{_location.address}</div>
           <div className="fw-bold fs-2">{_location.name}</div>
           <div className="fw-bold">
@@ -37,14 +47,22 @@ const LocationMain: React.FC = () => {
               backgroundSize: "120% 120%",
             }}
           />
-          <NavBar title="Solutions " color="#0CDE08"/>
+          <NavBar title="Solutions " color="#0CDE08" />
+
           <div>
-            
+            {_location.solution_set.map((_: unknown) => (
+              <CardSolution
+                title={_.name}
+                key={_.solution_id}
+                numeriser={levels.numerise}
+                intelligent={levels.intelligent}
+                connecte={levels.connecte}
+                click_action={() => navigate("/solutions/main", { state: _ })}
+              />
+            ))}
           </div>
-          <NavBar title="Resource " color="#F5A503"/>
-          <div>
-            
-          </div>
+          <NavBar title="Resource " color="#F5A503" />
+          <div></div>
         </div>
       </TabPanel>
       <TabPanel>
