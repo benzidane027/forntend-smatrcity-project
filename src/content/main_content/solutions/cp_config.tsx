@@ -28,6 +28,12 @@ const CPConfig: React.FC = () => {
         let updatedata=JSON.stringify(
           {'value':input?.value}
         )
+        if (data['name']=="light intensity" && input.value>100){
+          input.value=100
+        }
+        if (data['name']=="light intensity" && input.value<0){
+          input.value=0
+        }
         try {
           await fetch(server_url, {
             method: "PUT",          
