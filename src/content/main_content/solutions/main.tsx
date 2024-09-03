@@ -33,6 +33,7 @@ const FIELDS2:any={}
 const DATA2:any={}
 const LOCATIONS:any=[]
 var DEFAULTLOCATION:any={}
+var fields:any;
 const SolutionMain: React.FC = () => {
   const [tabIndex, setTabIndex] = useState(0);
   const [isPopupOpen, setIsPopupOpen] = useState(false);
@@ -49,7 +50,7 @@ const SolutionMain: React.FC = () => {
   const navigate = useNavigate();
   const [loadingfetcheddata, setLoadingfetcheddata] = useState(true);
   const location = useLocation();
-  var fields:any;
+  
   console.log(location.state);
   const getCpAtt2=async()=>{
     const server_url = `${import.meta.env.VITE_API_HOST}:${
@@ -176,7 +177,7 @@ const SolutionMain: React.FC = () => {
               {/* {data['controlpointattribute_set'].map((res:any)=>(
                 <div className="cp_parameters">{res['value']}</div>
               ))} */}
-              <div className="cp_button" onClick={()=>navigate("/solutions/main/cpconfig",{state:[data,location.state]})}>Configuration</div>
+              <div className="cp_button" onClick={()=>navigate("/solutions/main/cpconfig",{state:[data,location.state,fields]})}>Configuration</div>
             </div>
             <DynamicTable  fields={FIELDS2[data['control_point_id']]} data={DATA2[data['control_point_id']]} headerStyle={{border: "none"}} />
             <Popup  data={popupdata} isopen={isPopupOpen} onclose={closePopup} /> 

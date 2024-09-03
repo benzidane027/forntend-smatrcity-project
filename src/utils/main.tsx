@@ -5,5 +5,10 @@ function range(start:number, end:number, step = 1):number[] {
     }
     return arr;
   }
-
-  export {range}
+function convert_cp_values(value:number):number{
+  return Number((value*100/255).toFixed(2))
+}
+function convert_cp_valuespercent(value:number):number{
+  return Number((value*255/100).toFixed(2))
+}
+  export {range,convert_cp_values,convert_cp_valuespercent}
